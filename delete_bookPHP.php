@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title></title>
+
+    <style>
+	header {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center;
+        padding: 15px 20px;
+        background: #ffffff;
+        margin-bottom: 20px;
+    }
+    
+    .logo-container {
+        display: flex;
+        align-items: center;
+    }
+    
+    .logo {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .logo-text {
+        font-size: 22px;
+        font-weight: bold;
+        color: #2563eb;
+    }
+    
+    .add-book-btn {
+        padding: 5px 8px;
+        background: #2563eb; 
+        color: #fff;
+        border-radius: 6px;
+        text-decoration: none; 
+        font-size: 12px;
+    }
+    
+    .add-book-btn:hover {
+        background-color: #1e4fd0;
+    }
+    
+    /* Keep your book list styles */
+    body {
+        font-family: sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 0;
+        direction: rtl;
+    }
+    
+    .book-list {
+        max-width: 700px;
+        margin: auto;
+        padding: 20px;
+    }
+    
+    .book {
+        background: white;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        display: flex;
+        gap: 15px;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+    
+    .book img {
+        width: 120px;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+    
+    .book-info h3 {
+        margin: 0;
+        font-size: 20px;
+        color: #222;
+    }
+    
+    .book-info p {
+        margin: 6px 0;
+        color: #444;
+    }
+    </style>
+</head>
+<body>
+<?php
+$db = mysqli_connect("localhost", "root", "osama@2006", "project");
+
+$name=$_POST["namesBook"];
+
+$type[0]="history";
+$type[1]="others";
+$type[2]="sciences";
+$type[3]="islam";
+
+$i=0;
+
+for (; $i<count($type);$i++){
+$search=mysqli_query($db,"select nameBook from $type[$i]");
+
+while ($a=mysqli_fetch_row($search)){
+	foreach($a as $v)
+if (strcmp($name,$v)== 0)
+{
+	$f=$i;
+	break;
+}}}
+	
+print("<h1> $type[$f] </h1>");
+
+$deleteBook="delete from $type[$f] where nameBook='$name'";
+mysqli_query($db,$deleteBook);
+print("this deleted completle");
+mysqli_close($db);
+
+
+?>
+
+</body>
+<html>

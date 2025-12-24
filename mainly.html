@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Library System</title>
+
+    <style>
+               body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #e5e7eb;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            padding: 15px 20px;
+            background: #ffffff;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+           
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+.add-book-btn {
+  padding: 5px 8px;
+  background: #2563eb; 
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none; 
+  font-size: 12px;
+}
+
+.add-book-btn:hover {
+  background-color: #1e4fd0;
+}
+.search-box {
+    width: 50%;
+     border-radius: 14px;
+     margin: 20px 25%;
+     border-color: #1e4fd0;   
+}
+ .categories {/* يجب دراستها لاني مش فاهمها*/
+    display: grid; 
+     grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    
+} 
+
+.cat-box {
+    background: #2563eb;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bolder;
+    text-decoration: none;
+    transition: 0.25s;
+    
+}
+
+.cat-box:hover {
+    background: #1e4fd0;
+   transform: translateY(-4px);
+}
+
+    </style>
+</head>
+<body>
+
+ <header>
+        <div class="logo-container">
+            <img src="WhatsApp Image 2025-12-10 at 8.36.13 AM.jpeg" class="logo" alt="Logo">
+            <div class="logo-text">دار الرقي</div>
+        </div>
+        
+        <a href="add_bookHTML.html" class="add-book-btn">إضافة كتاب</a>
+		
+		  <a href="delete_bookHTML.html" class="delete-book-btn">حذف كتاب</a>
+    </header>
+
+
+
+<form method="POST" action="search_bookPHP.php" >
+    <input type="search" name="namesBook" placeholder="ابحث عن كتاب..." class="search-box">
+    <input type="submit" value="بحث">
+</form>
+
+
+
+    <div class="categories">
+        <a href="books.php?category=history" class="cat-box">التاريخ</a>
+        <a href="books.php?category=islam" class="cat-box">الشريعة</a>
+        <a href="books.php?category=sciences" class="cat-box">العلوم</a>
+        <a href="books.php?category=others" class="cat-box">أخرى</a>
+    </div>
+
+</body>
+</html>

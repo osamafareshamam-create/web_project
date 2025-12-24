@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <title>إضافة كتاب جديد</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f6f8;
+            padding: 2px;
+        }
+        .container {
+            width: 480px; /* حجم حقل الادخال*/
+            margin: 40px 40px; /* لجعل الحقل في المنتصف */
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* ظل خفيف تحت الحاوية*/
+        }
+        h2 {
+            color: #2563eb;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin: 6px;
+            font-weight: bolder;
+            color: #333;
+        }
+        input[type="text"],
+        input[type="file"], 
+        select {
+            width: 100%; /*مهمة جدا لكي تجعل مستطيل الادخال يكون من بداية  الى نهاية حجم الحقل ليس واحد طويل وواحد قصير*/
+            padding: 10px 12px;
+            border-radius: 16px;
+            border:  solid #ccc;
+            font-size: 14px; /* size of placholder*/
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.25s ease;
+        }
+        button:hover {
+            background: #1e4fd0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>إضافة كتاب جديد</h2>
+        <form action="add_bookPHP.php" method="POST" >
+            <label for="bookImage">صورة الكتاب</label>
+            <input type="file" id="bookImage" name="bookImage" accept="image/*" />
+
+            <label for="title">اسم الكتاب</label>
+            <input type="text" id="title" name="title" placeholder="أدخل اسم الكتاب" required />
+
+            <label for="author">اسم المؤلف</label>
+            <input type="text" id="author" name="author" placeholder="أدخل اسم المؤلف" required />
+
+            <label for="category">التصنيف</label>
+            <select id="category" name="category" required >
+                <option value="others">اختر تصنيف الكتاب</option>
+                <option value="islam">الشريعة</option>
+                <option value="sciences">علوم</option>
+                <option value="history">تاريخ</option>
+                <option value="others">أخرى</option>
+            </select>
+
+            <label for="isbn">رقم ISBN</label>
+            <input type="text" id="isbn" name="isbn" placeholder="أدخل رقم ISBN" required />
+
+            <button type="submit">حفظ الكتاب</button>
+            
+            
+        </form>
+    </div>
+
+</body>
+</html>
